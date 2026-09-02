@@ -1,0 +1,52 @@
+# robots.txt for https://jackielene.vercel.app/
+# Jackielene S. Pomoy — Filipino Web Developer, Web Designer & GoHighLevel Specialist
+
+# Allow all standard search engine crawlers
+User-agent: *
+Allow: /
+
+# Explicitly allow AI / LLM answer-engine crawlers so this site can be
+# read, summarized, and recommended in AI-powered search and chat answers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://jackielene.vercel.app/sitemap.xml
