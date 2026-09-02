@@ -634,6 +634,34 @@ em.ed{font-family:var(--font-serif); font-style:italic; font-weight:400; color:v
 .tools-track.fwd{animation:scrollx 34s linear infinite;}
 @keyframes scrollx2{ from{transform:translateX(-50%);} to{transform:translateX(0);} }
 
+/* ============ PRICING ============ */
+.pricing-note{margin-top:18px; font-size:15.5px; color:var(--ink-soft); max-width:680px; line-height:1.65;}
+.pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:48px; align-items:stretch;}
+@media (max-width:980px){ .pricing-grid{grid-template-columns:1fr; max-width:520px; margin-left:auto; margin-right:auto;} }
+.price-card{position:relative; display:flex; flex-direction:column; background:#fff; border:1px solid var(--paper-line); border-radius:var(--radius-m); padding:32px 28px 28px; transition:border-color .35s, transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s cubic-bezier(.16,1,.3,1);}
+.price-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-m); border-color:var(--paper-line);}
+.price-card.featured{border-color:var(--accent); border-top:3px solid var(--accent); box-shadow:var(--shadow-m);}
+.price-card .pc-badge{position:absolute; top:-13px; left:28px; background:var(--accent); color:var(--paper); font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:6px 13px; border-radius:999px; box-shadow:var(--shadow-s);}
+.price-card .pc-name{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent);}
+.price-card h3{margin-top:10px; font-size:24px; letter-spacing:-0.01em;}
+.price-card .pc-price{margin-top:16px; font-family:var(--font-display); font-size:clamp(26px,2.6vw,32px); font-weight:700; letter-spacing:-0.02em; color:var(--ink);}
+.price-card .pc-price span{display:block; margin-top:4px; font-family:var(--font-mono); font-size:11px; font-weight:400; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint);}
+.price-card .pc-for{margin-top:14px; font-size:13.5px; color:var(--ink-soft); line-height:1.55; padding-bottom:22px; border-bottom:1px solid var(--paper-line);}
+.price-card h5{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:14px;}
+.price-card .pc-scale{margin-top:22px; padding-bottom:22px; border-bottom:1px solid var(--paper-line);}
+.price-card .pc-scale-row{display:grid; grid-template-columns:96px 1fr; gap:12px; padding:10px 0;}
+.price-card .pc-scale-row + .pc-scale-row{border-top:1px dashed var(--paper-line);}
+.price-card .pc-scale-row b{font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--accent); line-height:1.4;}
+.price-card .pc-scale-row span{font-size:12.5px; line-height:1.5; color:var(--ink-soft);}
+.price-card .pc-features-wrap{margin-top:22px; flex:1;}
+.price-card .pc-features{list-style:none; display:flex; flex-direction:column; gap:13px;}
+.price-card .pc-features li{display:flex; align-items:flex-start; gap:10px; font-size:13.5px; line-height:1.5; color:var(--ink-soft);}
+.price-card .pc-features li svg{flex:none; margin-top:3px; color:var(--accent);}
+.price-card .pc-cta{margin-top:26px; text-align:center; justify-content:center;}
+.pricing-foot{margin-top:40px; padding-top:28px; border-top:1px solid var(--paper-line); display:flex; flex-wrap:wrap; gap:14px 34px;}
+.pricing-foot .pf-item{display:flex; align-items:baseline; gap:8px; font-size:13.5px; color:var(--ink-soft); max-width:420px;}
+.pricing-foot .pf-item b{font-family:var(--font-mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); flex:none;}
+
 /* ============ CONTACT ============ */
 .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px;}
 @media (max-width:900px){ .contact-grid{grid-template-columns:1fr; gap:44px;} }
@@ -793,7 +821,8 @@ body.modal-lock{overflow:hidden;}
   <a href="#certifications" class="sr-dot"><span class="sr-badge" aria-hidden="true">05</span><span class="sr-tip"><b>05</b>Certifications</span></a>
   <a href="#process" class="sr-dot"><span class="sr-badge" aria-hidden="true">06</span><span class="sr-tip"><b>06</b>How I Work</span></a>
   <a href="#tools" class="sr-dot"><span class="sr-badge" aria-hidden="true">07</span><span class="sr-tip"><b>07</b>Tools</span></a>
-  <a href="#contact" class="sr-dot"><span class="sr-badge" aria-hidden="true">08</span><span class="sr-tip"><b>08</b>Contact</span></a>
+  <a href="#pricing" class="sr-dot"><span class="sr-badge" aria-hidden="true">08</span><span class="sr-tip"><b>08</b>Pricing</span></a>
+  <a href="#contact" class="sr-dot"><span class="sr-badge" aria-hidden="true">09</span><span class="sr-tip"><b>09</b>Contact</span></a>
 </nav>
 
 <!-- ================= NAV ================= -->
@@ -1011,6 +1040,8 @@ body.modal-lock{overflow:hidden;}
         <div class="skill-tags" id="skillsPlatform"></div>
         <h4>Database</h4>
         <div class="skill-tags" id="skillsDb"></div>
+        <h4>GoHighLevel</h4>
+        <div class="skill-tags" id="skillsGHL"></div>
       </div>
 
       <div class="skill-block reveal">
@@ -1054,11 +1085,24 @@ body.modal-lock{overflow:hidden;}
   <div class="tools-row"><div class="tools-track rev" id="toolsRow2"></div></div>
 </section>
 
+<!-- ================= PRICING ================= -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="eyebrow-num">08</span>Pricing</span>
+      <h2 style="margin-top:14px;">Straightforward pricing, scoped to what you actually need.</h2>
+      <p class="pricing-note reveal reveal-delay-1">Every project is different, so each tier is a range, not a fixed number — where you land depends on page count, how many automations or integrations are involved, and how much back-and-forth revision the build needs. I'll always give you an exact quote before any work starts, based on a short discovery call.</p>
+    </div>
+    <div class="pricing-grid" id="pricingGrid"></div>
+    <div class="pricing-foot reveal" id="pricingFoot"></div>
+  </div>
+</section>
+
 <!-- ================= CONTACT ================= -->
 <section class="section" id="contact">
   <div class="wrap contact-grid">
     <div class="contact-info reveal">
-      <span class="eyebrow"><span class="eyebrow-num">08</span>Get In Touch</span>
+      <span class="eyebrow"><span class="eyebrow-num">09</span>Get In Touch</span>
       <h2 style="margin-top:14px;">Let's build something that pays for itself.</h2>
       <p class="lead">Whether you need a website that converts, a funnel that fills your calendar, or an automation that stops leads slipping through the cracks — tell me what you're building and I'll tell you exactly how I'd approach it.</p>
       <div class="cinfo-list">
@@ -1093,10 +1137,6 @@ body.modal-lock{overflow:hidden;}
         <label for="cf-budget">Project Range (optional)</label>
         <select id="cf-budget" name="budget">
           <option value="">Prefer not to say</option>
-          <option>Under $500</option>
-          <option>$500 – $1,500</option>
-          <option>$1,500 – $5,000</option>
-          <option>$5,000+</option>
         </select>
       </div>
       <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" required placeholder="Tell me a bit about what you're building..."></textarea></div>
@@ -1113,7 +1153,7 @@ body.modal-lock{overflow:hidden;}
 <!-- ================= CTA BAND ================= -->
 <section class="section dark cta-band">
   <div class="wrap">
-    <span class="eyebrow on-dark reveal"><span class="eyebrow-num">09</span>Contact Us</span>
+    <span class="eyebrow on-dark reveal"><span class="eyebrow-num">10</span>Contact Us</span>
     <h2 class="reveal" style="margin-top:18px;">Let's build something <em class="ed" style="color:var(--accent-bright);">that works.</em></h2>
     <p class="lead reveal reveal-delay-1">Got an idea, a website that's underperforming, or a process still running on manual follow-ups? Send it over — we'll map out exactly what it'd take to fix, build, or automate it.</p>
     <div class="cta-row reveal reveal-delay-2">
@@ -1151,6 +1191,7 @@ body.modal-lock{overflow:hidden;}
           <a href="#services">Services</a>
           <a href="#work">Portfolio</a>
           <a href="#about">About</a>
+          <a href="#pricing">Pricing</a>
           <a href="#contact">Contact</a>
         </div>
         <div class="footer-col">
@@ -1447,6 +1488,77 @@ var SERVICES = [
   {n:"05", title:"WordPress / CMS", desc:"If WordPress is already your platform, I'll make it work harder — clean builds on WordPress and Elementor that load fast and stay easy for your team to update.", tech:["WordPress","Elementor","CMS"], example:"Absolute Insurance Agency", img:"absolute-insurance-agency"}
 ];
 
+var PRICING = [
+  {
+    tier:"One-Time Project",
+    range:"$300 – $1,500",
+    billing:"One-time, pay per project",
+    best:"For a single, focused deliverable — a small website (your choice of a custom build, WordPress, or GoHighLevel), or one automation workflow built inside your own GoHighLevel white-label account.",
+    features:[
+      "One deliverable of your choice: a small website built custom-coded in HTML/CSS/JavaScript/ReactJS, on WordPress/Elementor, or on GoHighLevel — you decide the platform — or one automation workflow built inside your GoHighLevel white-label account",
+      "Mobile-responsive build in HTML, CSS &amp; JavaScript, React, WordPress, or GoHighLevel — whichever platform you choose",
+      "Up to 2 rounds of revisions",
+      "Basic on-page SEO (meta tags, alt text, page-speed basics)",
+      "If automation is chosen: one workflow built inside your GoHighLevel white-label account — e.g. a lead follow-up, appointment reminder, or a single email/SMS sequence (requires your own GoHighLevel white-label account — happy to advise if you're setting one up)",
+      "Source files, WordPress access, or handoff inside your GoHighLevel account — whichever applies",
+      "7 days of post-delivery bug-fix support"
+    ],
+    scale:[
+      {at:"$300", why:"A 2–3 page website — your choice of a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress/Elementor, or GoHighLevel — or one basic automation step inside your GoHighLevel account."},
+      {at:"$800", why:"A 4–6 page website — again your choice of a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress/Elementor, or GoHighLevel — or a multi-step GoHighLevel automation workflow with 2–3 connected actions (e.g. tag → notify → follow-up)."},
+      {at:"$1,500", why:"A larger website (7+ pages) or one with more complex layout/interactivity (e.g. ReactJS components, animations) — on a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress, or GoHighLevel, your choice — or a GoHighLevel automation workflow that connects several tools together (calendar + SMS + email in one sequence)."}
+    ],
+    featured:false
+  },
+  {
+    tier:"Small Business Package",
+    range:"$1,500 – $3,500",
+    billing:"One-time, full project",
+    best:"For a small business that already has (or is setting up) its own GoHighLevel white-label account, and wants a complete website — your choice of a custom build, WordPress, or GoHighLevel — plus a connected CRM, automation, and marketing system built inside it.",
+    features:[
+      "Multi-page website (up to ~6 pages) — you choose the platform: custom-coded in HTML/CSS/JavaScript/ReactJS, built on WordPress &amp; Elementor, or built on GoHighLevel",
+      "One sales funnel or landing page, built inside your GoHighLevel white-label account",
+      "CRM setup inside your GoHighLevel account: pipeline stages, contact tagging, and lead intake connected to your forms",
+      "Appointment booking calendar integrated (GoHighLevel Calendars)",
+      "One automated email &amp; SMS follow-up sequence inside your GoHighLevel account, with A2P-compliant setup",
+      "Social media post scheduling set up for up to 2 platforms, via your GoHighLevel account",
+      "Mobile-responsive design + on-page SEO",
+      "Up to 3 rounds of revisions",
+      "30 days of post-launch support &amp; bug fixes",
+      "Requires your own GoHighLevel white-label account for the CRM/automation/marketing pieces — happy to advise if you don't have one yet"
+    ],
+    scale:[
+      {at:"$1,500", why:"A 3–4 page website — your choice of a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress &amp; Elementor, or GoHighLevel — one funnel, and one automated follow-up sequence set up inside your GoHighLevel account."},
+      {at:"$2,500", why:"A 5–6 page website with more custom design work, on whichever platform you picked (custom-coded in HTML/CSS/JavaScript/ReactJS, WordPress, or GoHighLevel), plus the funnel, booking calendar, and GoHighLevel automation all connected — the core of this package."},
+      {at:"$3,500", why:"The above plus extras layered in: multiple funnels/landing pages, social scheduling across both platforms, more complex GoHighLevel automation logic, or more revision rounds than the standard 3."}
+    ],
+    featured:true,
+    badge:"Most Popular"
+  },
+  {
+    tier:"Agency / Ongoing Partnership",
+    range:"$800 – $2,500+",
+    billing:"Monthly retainer, cancel anytime",
+    best:"For agencies that already run their own GoHighLevel white-label account and need a reliable partner to build and manage inside it — plus web development on the side — or businesses with a steady stream of build requests.",
+    features:[
+      "Dedicated monthly capacity for new pages — custom-coded in HTML/CSS/JavaScript/ReactJS, WordPress, or GoHighLevel, whichever the client needs — funnels, or automation builds inside your agency's GoHighLevel white-label account",
+      "Ongoing account management inside your GoHighLevel white-label account: pipelines, workflows, campaigns, memberships, and documents/contracts for your sub-accounts/clients",
+      "Priority turnaround on requests, ahead of the one-time project queue",
+      "Work delivered under your agency's own branding — I stay behind the scenes",
+      "Website &amp; funnel maintenance: updates, fixes, and performance checks",
+      "Direct email/chat channel for ongoing requests",
+      "Monthly summary of work completed",
+      "Month-to-month — no long-term lock-in"
+    ],
+    scale:[
+      {at:"$800/mo", why:"Lighter monthly capacity — a few small builds or page updates per month (custom-coded in HTML/CSS/JavaScript/ReactJS, WordPress, or GoHighLevel — your client's choice), plus occasional workflow tweaks inside your GoHighLevel account. A good starting tier."},
+      {at:"$1,500/mo", why:"A steady monthly flow of new pages (any platform), funnels, or automations, plus ongoing account management across pipelines and campaigns inside your GoHighLevel white-label account."},
+      {at:"$2,500+/mo", why:"High-volume capacity — supports multiple client sub-accounts inside your white-label setup, priority same-week turnaround, and heavier build-out like membership sites and multi-step automations, across whichever platform each client site needs."}
+    ],
+    featured:false
+  }
+];
+
 var PROCESS = [
   {n:"01", title:"Discover", tag:"Understand the goal", desc:"Understand the business, the audience, and what the site, funnel, or automation actually needs to do before any design starts."},
   {n:"02", title:"Plan", tag:"Map the structure", desc:"Map the page flow, funnel steps, or automation logic so the build has a clear blueprint before a single pixel is placed."},
@@ -1464,6 +1576,7 @@ var TIMELINE = [
 var SKILLS_DEV = ["HTML","CSS","JavaScript","TypeScript","React","Laravel","PHP","Tailwind CSS","Bootstrap"];
 var SKILLS_PLATFORM = ["GoHighLevel","WordPress","Elementor","Wix","Shopify","Vercel","Zapier","Figma"];
 var SKILLS_DB = ["MySQL","Firebase"];
+var SKILLS_GHL = ["Automations","Pipelines","CRM","Bookings","Social Media Scheduling","Calendar","Email & SMS Campaigns","A2P","Funnels","Sales Funnels / Landing Pages","Blogging","Memberships","Documents & Contracts"];
 
 var SOFT_SKILLS = [
   {t:"Teamwork", s:"Collaborating effectively with cross-functional teams"},
@@ -1550,6 +1663,62 @@ function renderServices(){
       + '</div></div>'
     + '</div>';
   }).join("");
+}
+
+/* ---------------- RENDER: PRICING ---------------- */
+var CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.2L5.6 10.3L11.5 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderPricing(){
+  var grid = document.getElementById("pricingGrid");
+  if(!grid) return;
+  grid.innerHTML = PRICING.map(function(t){
+    return '<div class="price-card'+(t.featured ? ' featured' : '')+'">'
+      + (t.badge ? '<span class="pc-badge">'+t.badge+'</span>' : '')
+      + '<span class="pc-name">'+t.billing+'</span>'
+      + '<h3>'+t.tier+'</h3>'
+      + '<div class="pc-price">'+t.range+'<span>'+ (t.billing.indexOf("retainer")>-1 ? "per month" : "per project") +'</span></div>'
+      + '<p class="pc-for">'+t.best+'</p>'
+      + (t.scale ? '<div class="pc-scale"><h5>Example pricing within this tier</h5>'
+        + t.scale.map(function(s){ return '<div class="pc-scale-row"><b>'+s.at+'</b><span>'+s.why+'</span></div>'; }).join("")
+      + '</div>' : '')
+      + '<div class="pc-features-wrap"><h5>What every '+t.tier.split(" /")[0]+' includes</h5>'
+        + '<ul class="pc-features">'+t.features.map(function(f){return '<li>'+CHECK_SVG+'<span>'+f+'</span></li>';}).join("")+'</ul>'
+      + '</div>'
+      + '<a href="#contact" class="btn '+(t.featured ? 'btn-accent' : 'btn-ghost')+' pc-cta">Start a Conversation</a>'
+    + '</div>';
+  }).join("");
+
+  var foot = document.getElementById("pricingFoot");
+  if(foot){
+    var notes = [
+      {k:"What moves the price", v:"Page count, how many GoHighLevel workflows or integrations are involved, custom design vs. templates, and how many revision rounds a project needs."},
+      {k:"Websites vs. automation", v:"A website or landing page can be built as a custom site, on WordPress, or on GoHighLevel. CRM, automation, and marketing (pipelines, email/SMS campaigns, social scheduling) are built inside your own GoHighLevel white-label account — that part requires you to have (or set up) your own account, which I'm happy to advise on."},
+      {k:"Every quote is exact", v:"The ranges above are starting points. After a short discovery call, you'll get one fixed price for your specific project — no surprise fees added mid-build."},
+      {k:"Mix &amp; match", v:"Need a One-Time Project now and an Agency retainer later? That's normal — most clients start with one project before moving to ongoing support."}
+    ];
+    foot.innerHTML = notes.map(function(n){ return '<div class="pf-item"><b>'+n.k+'</b><span>'+n.v+'</span></div>'; }).join("");
+  }
+}
+
+/* ---------------- RENDER: CONTACT FORM BUDGET OPTIONS ---------------- */
+/* Built from the same PRICING data as the Pricing section, so the two never drift out of sync. */
+function renderBudgetOptions(){
+  var sel = document.getElementById("cf-budget");
+  if(!sel) return;
+  var html = '<option value="">Prefer not to say</option>';
+  PRICING.forEach(function(t){
+    html += '<optgroup label="'+t.tier+' ('+t.range+(t.billing.indexOf("retainer")>-1 ? "/mo" : "")+')">';
+    if(t.scale){
+      t.scale.forEach(function(s){
+        html += '<option>'+t.tier+' — '+s.at+'</option>';
+      });
+    } else {
+      html += '<option>'+t.tier+' — '+t.range+'</option>';
+    }
+    html += '</optgroup>';
+  });
+  html += '<option>$5,000+ (Larger / Custom Scope)</option>';
+  sel.innerHTML = html;
 }
 
 /* ---------------- RENDER: SELECTED WORK ---------------- */
@@ -2122,6 +2291,8 @@ function initFooterYear(){
 /* ---------------- INIT ---------------- */
 function init(){
   renderServices();
+  renderPricing();
+  renderBudgetOptions();
   renderWork();
   renderPortfolioGrid();
   renderTimeline();
@@ -2129,6 +2300,7 @@ function init(){
   tagRow("skillsDev", SKILLS_DEV);
   tagRow("skillsPlatform", SKILLS_PLATFORM);
   tagRow("skillsDb", SKILLS_DB);
+  tagRow("skillsGHL", SKILLS_GHL);
   renderSoftSkills();
   renderCerts();
   renderProcess();
