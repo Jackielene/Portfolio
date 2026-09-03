@@ -1276,6 +1276,13 @@ var PLACE = null; // no-image sentinel
 /* ---------------- DATA ---------------- */
 
 var PROJECTS = [
+  // ---- FEATURED FIRST ----
+  {id:"syndra", title:"Syndra", cat:["website"], platform:"Custom Build",
+   tagline:"An agency website for Syndra LLC — \"Your Intelligent Digital Consultant\" — built around transparent pricing and a clear services breakdown.",
+   overview:"The website for Syndra LLC, a digital agency offering web development, business automation, and email marketing services for growth-focused businesses. Built around Syndra's own positioning as \"Your Intelligent Digital Consultant,\" the site walks visitors through a 6-step delivery framework, client case studies, and transparent three-tier pricing.",
+   tech:["HTML","CSS","JavaScript"], img:null, link:"https://syndracrm.com/",
+   features:["Services breakdown for web development, business automation &amp; email marketing","Case studies and transparent 3-tier pricing","Book a Demo / Get Started CTA flow"]},
+
   // ---- NEW CLIENT WORK ----
   {id:"jc-maid", title:"JC Maid", cat:["website"], platform:"GoHighLevel",
    tagline:"A post-construction and move-out cleaning website built around a spotless guarantee and fast quote requests.",
@@ -1609,6 +1616,7 @@ var CERTS = [
 var TOOLS_ALL = SKILLS_DEV.concat(SKILLS_PLATFORM).concat(SKILLS_DB).concat(["Canva","Trello","Slack","Discord","GoDaddy","Hostinger","Google Workspace","Microsoft Office","VS Code","Cursor AI","ChatGPT","Lovable AI","Git"]);
 
 var WORK_FEATURED = [
+  {id:"syndra"},
   {id:"marketing-munster"},
   {id:"jc-maid"},
   {id:"absolute-insurance-agency"},
@@ -1742,6 +1750,8 @@ function renderWork(){
 /* ---------------- RENDER: PORTFOLIO FILTER GRID ---------------- */
 var CAT_PRIORITY = {website:0, funnel:1, automation:2};
 var ALL_GRID_ITEMS = PROJECTS.slice().sort(function(a,b){
+  if(a.id === "syndra") return -1;
+  if(b.id === "syndra") return 1;
   var pa = CAT_PRIORITY[catKey(a.cat)], pb = CAT_PRIORITY[catKey(b.cat)];
   if(pa !== pb) return pa - pb;
   return a.title.localeCompare(b.title, undefined, {sensitivity:"base"});
