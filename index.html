@@ -644,6 +644,8 @@ em.ed{font-family:var(--font-serif); font-style:italic; font-weight:400; color:v
 
 /* ============ PRICING ============ */
 .pricing-note{margin-top:18px; font-size:15.5px; color:var(--ink-soft); max-width:680px; line-height:1.65;}
+.pricing-flag{display:inline-flex; align-items:flex-start; gap:10px; margin-top:16px; padding:12px 18px; border-radius:12px; background:var(--accent-tint); border:1px solid var(--accent); color:var(--accent-deep); font-weight:700; font-size:14.5px; line-height:1.5; max-width:680px;}
+.pricing-flag svg{flex:none; margin-top:2px; color:var(--accent);}
 .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:48px; align-items:stretch;}
 @media (max-width:980px){ .pricing-grid{grid-template-columns:1fr; max-width:520px; margin-left:auto; margin-right:auto;} }
 .price-card{position:relative; display:flex; flex-direction:column; background:#fff; border:1px solid var(--paper-line); border-radius:var(--radius-m); padding:32px 28px 28px; transition:border-color .35s, transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s cubic-bezier(.16,1,.3,1);}
@@ -1100,6 +1102,7 @@ body.modal-lock{overflow:hidden;}
       <span class="eyebrow"><span class="eyebrow-num">08</span>Pricing</span>
       <h2 style="margin-top:14px;">Straightforward pricing, scoped to what you actually need.</h2>
       <p class="pricing-note reveal reveal-delay-1">Every project is different, so each tier is a range, not a fixed number — where you land depends on page count, how many automations or integrations are involved, and how much back-and-forth revision the build needs. I'll always give you an exact quote before any work starts, based on a short discovery call.</p>
+      <p class="pricing-flag reveal reveal-delay-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4M12 16.5h.01M10.29 3.86 1.82 18a1.5 1.5 0 0 0 1.29 2.25h17.78A1.5 1.5 0 0 0 22.18 18L13.71 3.86a1.5 1.5 0 0 0-2.42 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pricing below is for freelance project work only — not full-time or in-house employment.</span></p>
     </div>
     <div class="pricing-grid" id="pricingGrid"></div>
     <div class="pricing-foot reveal" id="pricingFoot"></div>
@@ -1519,9 +1522,9 @@ var PRICING = [
       "7 days of post-delivery bug-fix support"
     ],
     scale:[
-      {at:"$300", why:"A 2–3 page website — your choice of a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress/Elementor, or GoHighLevel — or one basic automation step inside your GoHighLevel account."},
-      {at:"$800", why:"A 4–6 page website — again your choice of a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress/Elementor, or GoHighLevel — or a multi-step GoHighLevel automation workflow with 2–3 connected actions (e.g. tag → notify → follow-up)."},
-      {at:"$1,500", why:"A larger website (7+ pages) or one with more complex layout/interactivity (e.g. ReactJS components, animations) — on a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress, or GoHighLevel, your choice — or a GoHighLevel automation workflow that connects several tools together (calendar + SMS + email in one sequence)."}
+      {at:"$300", why:"A 4–6 page website — your choice of a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress/Elementor, or GoHighLevel — or one basic automation step inside your GoHighLevel account."},
+      {at:"$800", why:"A 7–9 page website — again your choice of a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress/Elementor, or GoHighLevel — or a multi-step GoHighLevel automation workflow with 2–3 connected actions (e.g. tag → notify → follow-up)."},
+      {at:"$1,500", why:"A larger website (10+ pages) or one with more complex layout/interactivity (e.g. ReactJS components, animations) — on a custom-coded build (HTML/CSS/JavaScript/ReactJS), WordPress, or GoHighLevel, your choice — or a GoHighLevel automation workflow that connects several tools together (calendar + SMS + email in one sequence)."}
     ],
     featured:false
   },
@@ -1714,7 +1717,8 @@ function renderPricing(){
       {k:"What moves the price", v:"Page count, how many GoHighLevel workflows or integrations are involved, custom design vs. templates, and how many revision rounds a project needs."},
       {k:"Websites vs. automation", v:"A website or landing page can be built as a custom site, on WordPress, or on GoHighLevel. CRM, automation, and marketing (pipelines, email/SMS campaigns, social scheduling) are built inside your own GoHighLevel white-label account — that part requires you to have (or set up) your own account, which I'm happy to advise on."},
       {k:"Every quote is exact", v:"The ranges above are starting points. After a short discovery call, you'll get one fixed price for your specific project — no surprise fees added mid-build."},
-      {k:"Mix &amp; match", v:"Need a One-Time Project now and an Agency retainer later? That's normal — most clients start with one project before moving to ongoing support."}
+      {k:"Mix &amp; match", v:"Need a One-Time Project now and an Agency retainer later? That's normal — most clients start with one project before moving to ongoing support."},
+      {k:"Freelance work only", v:"All pricing above is for freelance project and retainer work — it does not apply to full-time or in-house employment."}
     ];
     foot.innerHTML = notes.map(function(n){ return '<div class="pf-item"><b>'+n.k+'</b><span>'+n.v+'</span></div>'; }).join("");
   }
